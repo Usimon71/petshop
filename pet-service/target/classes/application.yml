@@ -1,0 +1,32 @@
+spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  datasource:
+    url: jdbc:postgresql://localhost:7432/postgres
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  kafka:
+    bootstrap-servers : localhost:9092
+    topics:
+      pet:
+        request: pet-get-request
+        page:
+          request: pet-page-request
+        friends: pet-friends-request
+      owner:
+        request: owner-get-request
+        reply: owner-get-reply
+    properties:
+      allow:
+        auto:
+          create:
+            topics: true
